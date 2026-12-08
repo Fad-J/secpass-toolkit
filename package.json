@@ -1,0 +1,28 @@
+{
+  "name": "secpass-toolkit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SecPass Toolkit - Aplikasi Web Analisis Kekuatan Kata Sandi dan Generator Passphrase",
+  "author": "Fadwa Adly Difarry <Teknik Informatika, UHAMKA>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

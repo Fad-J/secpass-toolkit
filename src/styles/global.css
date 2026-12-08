@@ -1,0 +1,994 @@
+/* ==========================================================================
+   SecPass Toolkit - Security Tool / Ledger Design System
+   Mobile-first, CSS Variables, Light & Dark Mode, WCAG AA, Zero Shadows
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Palet Utama Light */
+  --bg-primary: #F4F1EA;
+  --bg-surface: #FBF9F4;
+  --bg-subtle: #EAE6DC;
+
+  --text-primary: #1A1A17;
+  --text-secondary: #5E5B52;
+
+  --border-color: #D6D1C4;
+  --border-strong: #A8A293;
+
+  --accent: #1F5C3A;
+  --accent-hover: #17462C;
+  --accent-contrast: #FBF9F4;
+
+  /* Status Skor 0-4 */
+  --score-0: #B3261E;
+  --score-1: #C75A12;
+  --score-2: #B58900;
+  --score-3: #4F8F3A;
+  --score-4: #1F5C3A;
+
+  /* Warna Teks Status dengan Kontras WCAG AA */
+  --score-text-0: #B3261E;
+  --score-text-1: #A1460B;
+  --score-text-2: #7A5C00;
+  --score-text-3: #386A27;
+  --score-text-4: #1F5C3A;
+
+  --sev-critical: #B3261E;
+  --sev-warning: #A1460B;
+  --sev-info: #1F5C3A;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --transition-ui: 150ms ease;
+  --max-width: 1140px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-primary: #161614;
+  --bg-surface: #1E1E1B;
+  --bg-subtle: #262521;
+
+  --text-primary: #ECE9E0;
+  --text-secondary: #ABA79B;
+
+  --border-color: #34332E;
+  --border-strong: #525048;
+
+  --accent: #6FBF8E;
+  --accent-hover: #87CEA2;
+  --accent-contrast: #161614;
+
+  --score-0: #B3261E;
+  --score-1: #C75A12;
+  --score-2: #B58900;
+  --score-3: #4F8F3A;
+  --score-4: #1F5C3A;
+
+  --score-text-0: #F08078;
+  --score-text-1: #E99B5E;
+  --score-text-2: #DFBA4B;
+  --score-text-3: #8ACA73;
+  --score-text-4: #6FBF8E;
+
+  --sev-critical: #F08078;
+  --sev-warning: #E99B5E;
+  --sev-info: #6FBF8E;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.55;
+  transition: background-color var(--transition-ui), color var(--transition-ui);
+}
+
+/* Fokus aksesibel */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.55rem 0.9rem;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.kicker-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+/* Shell & Container */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Header & Navigasi */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-ui), border-color var(--transition-ui);
+}
+
+.nav-toggle:hover {
+  border-color: var(--border-strong);
+}
+
+.main-nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.main-nav.is-open {
+  display: flex;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.35rem 0.25rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-ui), border-color var(--transition-ui);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* Toggle Tema teks "Terang / Gelap" */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: color var(--transition-ui), border-color var(--transition-ui);
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.theme-toggle .is-active-mode {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent);
+}
+
+/* Footer minimalis satu baris */
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 0.9rem 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* Header Halaman */
+.page-header {
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+/* Pemisah Bagian & Panel Ledger */
+.ledger-section {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.ledger-section:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.section-heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.surface-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+/* Grid Asimetris Analyzer & Generator */
+.analyzer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.generator-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Input Bergaya Terminal */
+.terminal-field {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.terminal-field:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.input-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.65rem;
+}
+
+.privacy-line {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Tombol Teks & Aksi */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-ui), color var(--transition-ui),
+    border-color var(--transition-ui);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.25rem 0.15rem;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+  cursor: pointer;
+  transition: color var(--transition-ui), text-decoration-color var(--transition-ui);
+}
+
+.btn-text:hover:not(:disabled) {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.btn-text:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-danger-text {
+  color: var(--sev-critical);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+/* Strength Meter 5 Segmen Tegas */
+.meter-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.meter-score-big {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.meter-score-big.level-0 { color: var(--score-text-0); }
+.meter-score-big.level-1 { color: var(--score-text-1); }
+.meter-score-big.level-2 { color: var(--score-text-2); }
+.meter-score-big.level-3 { color: var(--score-text-3); }
+.meter-score-big.level-4 { color: var(--score-text-4); }
+
+.meter-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.meter-segment {
+  height: 8px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.meter-segment-fill {
+  height: 100%;
+  width: 0;
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.meter-segment.is-active .meter-segment-fill {
+  width: 100%;
+}
+
+.meter-segment.level-0 .meter-segment-fill { background-color: var(--score-0); }
+.meter-segment.level-1 .meter-segment-fill { background-color: var(--score-1); }
+.meter-segment.level-2 .meter-segment-fill { background-color: var(--score-2); }
+.meter-segment.level-3 .meter-segment-fill { background-color: var(--score-3); }
+.meter-segment.level-4 .meter-segment-fill { background-color: var(--score-4); }
+
+.meter-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Tabel Ledger Label-Nilai & Data */
+.ledger-kv-list {
+  margin: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.ledger-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ledger-kv-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.ledger-kv-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.char-matrix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.65rem;
+}
+
+.char-item {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.char-item.is-present {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Tabel Data Umum (Crack Time, Riwayat, Metadata) */
+.table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ledger-table th,
+.ledger-table td {
+  padding: 0.6rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+}
+
+.ledger-table th {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+}
+
+.ledger-table tr:last-child td {
+  border-bottom: none;
+}
+
+.table-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.disclaimer-text {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Daftar Temuan Ledger */
+.findings-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.finding-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.finding-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.finding-tag.sev-kritis { color: var(--sev-critical); }
+.finding-tag.sev-peringatan { color: var(--sev-warning); }
+.finding-tag.sev-info { color: var(--sev-info); }
+
+.finding-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.finding-desc {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.finding-advice {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Output Generator Mono Besar */
+.output-block {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-all;
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Kontrol Form Native yang Dirapikan */
+.control-group {
+  margin-bottom: 1rem;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+
+.control-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.control-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+input[type='range'] {
+  width: 100%;
+  min-height: 36px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.select-field {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.checkbox-stack {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-color);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.checkbox-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Editorial Tips & FAQ */
+.tips-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2rem;
+  border-top: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.tip-entry {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+  align-items: start;
+}
+
+.tip-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.tip-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tip-body {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.faq-ledger {
+  border-top: 1px solid var(--border-color);
+}
+
+.faq-row {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-ui);
+}
+
+.faq-trigger:hover {
+  color: var(--accent);
+}
+
+.faq-symbol {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.faq-panel {
+  padding: 0 0 0.9rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* Halaman Dokumen Tentang */
+.doc-body {
+  max-width: 72ch;
+}
+
+.doc-section {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.doc-section:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.doc-h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.doc-p {
+  margin: 0 0 0.75rem;
+  color: var(--text-secondary);
+}
+
+.doc-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Toast Status */
+.toast-container {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Tablet >= 640px */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 2.1rem;
+  }
+
+  .finding-row {
+    grid-template-columns: 7.5rem 1fr;
+    align-items: start;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Desktop >= 1024px */
+@media (min-width: 1024px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .nav-link {
+    min-height: 34px;
+    padding: 0.25rem 0;
+  }
+
+  /* Analyzer asimetris: kiri ~40%, kanan ~60% */
+  .analyzer-grid {
+    grid-template-columns: 40fr 60fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  /* Generator: hasil utama kiri ~58%, kontrol kanan ~42% */
+  .generator-grid {
+    grid-template-columns: 58fr 42fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .tips-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Target sentuh minimum 40px di mobile */
+@media (max-width: 1023px) {
+  .btn,
+  .btn-text,
+  .nav-link,
+  .nav-toggle,
+  .theme-toggle,
+  .faq-trigger,
+  .checkbox-row,
+  .select-field {
+    min-height: 44px;
+  }
+}
+
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
